@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Póster Científico - Sistema de Riego Inteligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .poster-container {
+            max-width: 90cm;
+            height: 120cm;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #ffffff, #f0f8ff);
+            border: 2px solid #003366;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Encabezado */
+        .header {
+            background-color: #003366;
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+            border-bottom: 5px solid #2E8B57;
+        }
+
+        .institution {
+            font-size: 18px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .main-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 30px 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .authors {
+            font-size: 22px;
+            margin: 20px 0;
+        }
+
+        .date {
+            font-size: 20px;
+            font-style: italic;
+        }
+
+        /* Cuerpo del póster - 3 columnas */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+            height: calc(100% - 300px);
+        }
+
+        .column {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #003366;
+            transition: transform 0.3s ease;
+        }
+
+        .column:hover {
+            transform: translateY(-5px);
+        }
+
+        .column-1 {
+            border-top-color: #003366;
+        }
+
+        .column-2 {
+            border-top-color: #2E8B57;
+        }
+
+        .column-3 {
+            border-top-color: #FFD700;
+        }
+
+        .section-title {
+            color: #003366;
+            font-size: 28px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .subsection {
+            margin-bottom: 25px;
+        }
+
+        .subsection h3 {
+            color: #2E8B57;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background-color: rgba(46, 139, 87, 0.1);
+            padding: 15px;
+            border-left: 4px solid #2E8B57;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .data-point {
+            background-color: rgba(0, 51, 102, 0.05);
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .component-list {
+            list-style-type: none;
+        }
+
+        .component-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #cccccc;
+            display: flex;
+            align-items: center;
+        }
+
+        .component-list li:before {
+            content: "✓";
+            color: #2E8B57;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .ods-icons {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .ods-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #003366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .ods-icon.ods-6 {
+            background-color: #26BDE2;
+        }
+
+        .ods-icon.ods-7 {
+            background-color: #FCC30B;
+        }
+
+        .ods-icon.ods-11 {
+            background-color: #FD9D24;
+        }
+
+        /* Elementos gráficos */
+        .graphics-container {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .graphic-placeholder {
+            background-color: #f5f5f5;
+            border: 2px dashed #cccccc;
+            border-radius: 8px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+        }
+
+        .graphic-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .code-example {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .code-comment {
+            color: #888888;
+        }
+
+        .code-function {
+            color: #66d9ef;
+        }
+
+        .code-keyword {
+            color: #f92672;
+        }
+
+        /* Pie del póster */
+        .footer {
+            background-color: #003366;
+            color: white;
+            padding: 30px 40px;
+            border-top: 5px solid #FFD700;
+        }
+
+        .references h3, .contact h3, .logos h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logos-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            .poster-container {
+                box-shadow: none;
+                border: none;
+            }
+        }
+
+        @media screen and (max-width: 1200px) {
+            .poster-container {
+                transform: scale(0.8);
+                transform-origin: top center;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .poster-container {
+                transform: scale(0.6);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="poster-container">
+        <!-- Encabezado -->
+        <header class="header">
+            <div class="institution">
+                UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA – UNAD<br>
+                ESCUELA DE CIENCIAS BÁSICAS, TECNOLOGÍA E INGENIERÍA<br>
+                INGENIERÍA ELECTRÓNICA – PROYECTO DE GRADO
+            </div>
+            
+            <h1 class="main-title">
+                SISTEMA DE RIEGO AUTOMATIZADO CON ENERGÍA SOLAR E IoT<br>
+                PARA AGRICULTURA URBANA SOSTENIBLE
+            </h1>
+            
+            <div class="authors">
+                <strong>Autor:</strong> Oscar Hernando Barreto Porras<br>
+                <strong>Tutor:</strong> Amaimen Amador Guillen Pacheco
+            </div>
+            
+            <div class="date">Diciembre 2025</div>
+        </header>
+
+        <!-- Cuerpo del póster -->
+        <main class="content-grid">
+            <!-- Columna 1: Problema y Justificación -->
+            <div class="column column-1">
+                <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> PROBLEMA Y JUSTIFICACIÓN</h2>
+                
+                <div class="subsection">
+                    <h3>Introducción y Problema</h3>
+                    <p><strong>Contexto:</strong> Crecimiento de la agricultura urbana en Barranquilla.</p>
+                    <p><strong>Problema:</strong> Uso ineficiente del agua en huertos urbanos y escolares.</p>
+                    
+                    <div class="data-point">
+                        <strong>Dato clave:</strong> Proyección de consumo de agua en parques productivos: 8–14×10³ m³/año
+                    </div>
+                    
+                    <p><strong>Necesidad:</strong> Soluciones accesibles, sostenibles y automatizadas.</p>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Justificación</h3>
+                    <p><strong>Alineación con ODS:</strong></p>
+                    
+                    <div class="ods-icons">
+                        <div class="ods-icon ods-6">ODS 6</div>
+                        <div class="ods-icon ods-7">ODS 7</div>
+                        <div class="ods-icon ods-11">ODS 11</div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <strong>Viabilidad técnica y económica:</strong> Reducción del 30–55% en consumo de agua, retorno de inversión en 2–4 años.
+                    </div>
+                    
+                    <p><strong>Impacto social:</strong> Fortalecimiento de seguridad alimentaria local.</p>
+                </div>
+            </div>
+
+            <!-- Columna 2: Metodología y Solución -->
+            <div class="column column-2">
+                <h2 class="section-title"><i class="fas fa-cogs"></i> METODOLOGÍA Y SOLUCIÓN</h2>
+                
+                <div class="subsection">
+                    <h3>Objetivos</h3>
+                    <p><strong>General:</strong> Diseñar e implementar un sistema de riego solar automatizado con IoT.</p>
+                    <p><strong>Específicos:</strong></p>
+                    <ol>
+                        <li>Integrar sensores de humedad, temperatura y radiación.</li>
+                        <li>Programar microcontrolador para gestión automática.</li>
+                        <li>Implementar alimentación solar autónoma.</li>
+                        <li>Desarrollar plataforma IoT para monitoreo remoto.</li>
+                    </ol>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Metodología – Enfoque CDIO</h3>
+                    <ul>
+                        <li><strong>Concebir:</strong> Análisis de requerimientos y revisión bibliográfica.</li>
+                        <li><strong>Diseñar:</strong> Diagramas eléctricos, selección de componentes.</li>
+                        <li><strong>Implementar:</strong> Montaje físico, programación, conexión IoT.</li>
+                        <li><strong>Operar:</strong> Pruebas en condiciones reales, evaluación de eficiencia.</li>
+                    </ul>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Diseño Técnico</h3>
+                    <p><strong>Componentes principales:</strong></p>
+                    <ul class="component-list">
+                        <li>Microcontrolador: Arduino UNO / ESP32</li>
+                        <li>Sensores: HC-SR04 (nivel de agua), capacitivo (humedad del suelo), DHT11 (temp/humedad)</li>
+                        <li>Actuadores: Bombas de 12V, electroválvulas</li>
+                        <li>Comunicación: Módulo GSM SIM900 / WiFi</li>
+                        <li>Energía: Panel solar 10–20W, batería 12V, regulador de carga</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Columna 3: Resultados y Proyección -->
+            <div class="column column-3">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> RESULTADOS Y PROYECCIÓN</h2>
+                
+                <div class="subsection">
+                    <h3>Simulación y Funcionamiento</h3>
+                    <p><strong>Herramienta:</strong> Proteus / Arduino.</p>
+                    <p><strong>Lógica de control:</strong> Activación basada en umbrales de humedad y nivel de tanque.</p>
+                    <p><strong>Monitoreo:</strong> Pantalla LCD + envío de SMS/alertas IoT.</p>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Resultados Esperados</h3>
+                    <div class="highlight">
+                        <strong>Reducción de consumo hídrico:</strong> 30–55% vs. riego tradicional.
+                    </div>
+                    <div class="highlight">
+                        <strong>Autonomía energética:</strong> Operación 100% solar.
+                    </div>
+                    <div class="highlight">
+                        <strong>Control remoto:</strong> App móvil / interfaz web en tiempo real.
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <h3>Conclusión</h3>
+                    <p>El sistema integra energía renovable, automatización y IoT para una gestión hídrica eficiente.</p>
+                    <p>Contribuye a la sostenibilidad urbana y es escalable para comunidades con recursos limitados.</p>
+                    <p>Valida el potencial de la ingeniería electrónica en soluciones agroambientales.</p>
+                </div>
+            <div class="references">
+                <h3>Referencias clave</h3>
+                <p>FAO (2021), García et al. (2020), EIA (2023), Alcaldía de Barranquilla (2022)</p>
+            </div>
+            </div>
+            
+
+        </main>
+
+        <!-- Pie del póster -->
+        <footer class="footer">
+            
+            
+            <div class="contact">
+                <h3>Contacto</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Oscar Barreto: ohbarretop@unadvirtual.edu.co</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <span>Proyecto en GitHub: [enlace disponible]</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-video"></i>
+                        <span>Video de simulación: [enlace a SharePoint]</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="logos">
+                <h3>Logotipos institucionales</h3>
+                <div class="logos-container">
+                    <div class="logo-placeholder">UNAD</div>
+                    <div class="logo-placeholder">ECBTI</div>
+                    <div class="logo-placeholder">GIDESTEC</div>
+                    <div class="logo-placeholder">RENOVATIO</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Efecto interactivo para los placeholders de gráficos
+        document.querySelectorAll('.graphic-placeholder').forEach(placeholder => {
+            placeholder.addEventListener('click', function() {
+                this.style.backgroundColor = '#e8f4f8';
+                this.style.borderColor = '#003366';
+                this.style.transition = 'all 0.3s ease';
+                
+                // Restaurar después de 1 segundo
+                setTimeout(() => {
+                    this.style.backgroundColor = '#f5f5f5';
+                    this.style.borderColor = '#cccccc';
+                }, 1000);
+            });
+        });
+        
+        // Mostrar dimensiones del póster
+        console.log("Póster científico - Dimensiones: 90 x 120 cm (Vertical)");
+        console.log("Formato digital interactivo HTML/CSS");
+        
+        // Cambiar colores al pasar el mouse sobre los íconos ODS
+        document.querySelectorAll('.ods-icon').forEach(icon => {
+            icon.addEventListener('mouseover', function() {
+                const originalColor = this.style.backgroundColor;
+                this.style.transform = 'scale(1.1)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            icon.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
